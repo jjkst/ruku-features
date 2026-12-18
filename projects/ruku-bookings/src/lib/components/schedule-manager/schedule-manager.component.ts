@@ -290,9 +290,15 @@ export class ScheduleManagerComponent extends BaseComponent implements OnInit, O
       }
       this.resetForm();
       this.loadSchedules();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding/updating schedule:', error);
-      this.showToast('Error Adding/Updating Schedule', 'error');
+      if (error?.status === 409) {
+        // Someone else took the slot after this page loaded: say so, and refresh what is offered.
+        this.showToast(error.error?.message ?? 'That time slot was just booked. Please pick another time.', 'error');
+        this.loadSchedules();
+      } else {
+        this.showToast('Error Adding/Updating Schedule', 'error');
+      }
     } finally {
       this.loading = false;
     }

@@ -175,14 +175,17 @@ export class AvailabilityManagerComponent extends BaseComponent implements OnIni
           this.showToast('Availability Added/Updated Successfully!', 'success');
           this.resetForm();
           this.loadAvailabilities();
-        } else if (response.status === 409) {
-          this.showToast('Availability Dates collide with existing availability.', 'error');
         } else {
           this.showToast('Error Adding Availability', 'error');
           console.error('Error Adding Availability:', response);
         }
       } catch (error: any) {
-        this.showToast('Error Adding Availability', 'error');
+        // HttpClient throws on 4xx, so a 409 from the API arrives here, not in the branch above.
+        if (error?.status === 409) {
+          this.showToast('Availability Dates collide with existing availability.', 'error');
+        } else {
+          this.showToast('Error Adding Availability', 'error');
+        }
         console.error('Error adding Availability:', error);
       } finally {
         this.loading = false;
