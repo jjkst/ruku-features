@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Subject } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { LIB_ENVIRONMENT } from '../environment/environment.token';
+import { toLocalYMD } from '../utils/local-date';
 
 @Component({
   selector: 'app-base',
@@ -47,7 +48,7 @@ export abstract class BaseComponent implements OnDestroy {
   }
 
   protected formatDateToYMD(date: Date): string {
-    return date.toISOString().slice(0, 10);
+    return toLocalYMD(date);
   }
 
   protected generateUid(): string {

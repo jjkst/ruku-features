@@ -170,7 +170,13 @@ export class ServiceManagerComponent extends BaseComponent implements OnInit, On
           console.error('Error Adding Service:', response);
         }
       } catch (error: any) {
-        this.showToast('Error Adding Service', 'error');
+        // HttpClient throws for every non-2xx status, so a 409 lands here, not in the
+        // status check above.
+        if (error?.status === 409) {
+          this.showToast('A service with this name already exists.', 'error');
+        } else {
+          this.showToast('Error Adding Service', 'error');
+        }
         console.error('Error adding service:', error);
       } finally {
         this.loading = false;
