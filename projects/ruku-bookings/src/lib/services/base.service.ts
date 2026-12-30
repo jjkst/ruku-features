@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/htt
 import { lastValueFrom } from 'rxjs';
 import { catchError, throwError } from 'rxjs';
 import { LIB_ENVIRONMENT } from '../environment/environment.token';
+import { withLocalDates } from '../utils/local-date';
 
 @Injectable({ providedIn: 'root' })
 export abstract class BaseService {
@@ -22,7 +23,7 @@ export abstract class BaseService {
   protected async post<T>(endpoint: string, data: any, options?: any): Promise<HttpResponse<T>> {
     try {
       const response = await lastValueFrom(
-        this.http.post<T>(`${this.apiBaseUrl}${endpoint}`, data, { observe: 'response', ...options }).pipe(catchError(this.handleError))
+        this.http.post<T>(`${this.apiBaseUrl}${endpoint}`, withLocalDates(data), { observe: 'response', ...options }).pipe(catchError(this.handleError))
       );
       if (response instanceof HttpResponse) { this.logResponse('POST', endpoint, response.status); return response; }
       throw new Error('Invalid response type');
@@ -32,7 +33,7 @@ export abstract class BaseService {
   protected async put<T>(endpoint: string, data: any, options?: any): Promise<HttpResponse<T>> {
     try {
       const response = await lastValueFrom(
-        this.http.put<T>(`${this.apiBaseUrl}${endpoint}`, data, { observe: 'response', ...options }).pipe(catchError(this.handleError))
+        this.http.put<T>(`${this.apiBaseUrl}${endpoint}`, withLocalDates(data), { observe: 'response', ...options }).pipe(catchError(this.handleError))
       );
       if (response instanceof HttpResponse) { this.logResponse('PUT', endpoint, response.status); return response; }
       throw new Error('Invalid response type');
