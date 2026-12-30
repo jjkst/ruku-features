@@ -10,7 +10,7 @@
   [getImageUrl]="getAvailabilityImageUrl"
   [getTitle]="getAvailabilityTitle"
   [showImage]="false"
-  [showActions]="canManage"
+  [showActions]="canManage && allowed"
   (edit)="editAvailability($event)"
   (delete)="deleteAvailability($event)">
 </app-horizontal-card-list>
@@ -23,7 +23,9 @@
   <p><strong>Services:</strong> {{ availability.Services.join(', ') }}</p>
 </ng-template>
 
-  <div class="content">
+  <p class="not-allowed" *ngIf="!allowed" role="status">Only admins and owners can manage availability.</p>
+
+  <div class="content" *ngIf="allowed">
     <div class="title-section">
       <h1>Add Availability</h1>
     </div>

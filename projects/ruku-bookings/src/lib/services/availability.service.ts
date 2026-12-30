@@ -9,6 +9,19 @@ import { BaseService } from './base.service';
 export class AvailabilityService extends BaseService {
   private readonly endpoint = '/availabilities';
 
+  /**
+   * Whether the signed-in user may add, edit and delete availability. The API decides: the demo
+   * allows everyone, the owners-only version just admins and owners. If it can't be asked, assume
+   * yes, because the API refuses the change anyway.
+   */
+  async canManageAvailability(): Promise<boolean> {
+    try {
+      return (await this.get<boolean>(this.endpoint + '/can-manage')).body !== false;
+    } catch {
+      return true;
+    }
+  }
+
   async getAvailabilities(): Promise<HttpResponse<any[]>> {
     return await this.get<Availability[]>(this.endpoint);
   }
