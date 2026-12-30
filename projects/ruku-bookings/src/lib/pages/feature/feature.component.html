@@ -1,7 +1,9 @@
 <div class="feature-container">
   <div class="feature-tabs">
     <button routerLink="service-manager" routerLinkActive="active">Service Manager</button>
-    <button routerLink="availability-manager" routerLinkActive="active">Availability Manager</button>
+    @if (showAvailability()) {
+      <button routerLink="availability-manager" routerLinkActive="active">Availability Manager</button>
+    }
     <button routerLink="schedule-manager" routerLinkActive="active">Schedule Manager</button>
   </div>
   

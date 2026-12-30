@@ -33,6 +33,9 @@ export class AvailabilityManagerComponent extends BaseComponent implements OnIni
   formId = 0;
   formbuttonText = 'Add Availability';
 
+  /** False in the owners-only version, when a customer opens this page by its address */
+  allowed = true;
+
   allTimeslots: string[] = [];
   allServices: Service[] = [];
 
@@ -61,6 +64,7 @@ export class AvailabilityManagerComponent extends BaseComponent implements OnIni
     if (isPlatformBrowser(this.platformId)) {
       this.loadAvailabilities();
       this.loadServices();
+      this.availabilityService.canManageAvailability().then((allowed) => (this.allowed = allowed));
     }
   }
 
@@ -183,6 +187,8 @@ export class AvailabilityManagerComponent extends BaseComponent implements OnIni
         // HttpClient throws on 4xx, so a 409 from the API arrives here, not in the branch above.
         if (error?.status === 409) {
           this.showToast('Availability Dates collide with existing availability.', 'error');
+        } else if (error?.status === 403) {
+          this.showToast('Only admins and owners can manage availability.', 'error');
         } else {
           this.showToast('Error Adding Availability', 'error');
         }
